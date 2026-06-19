@@ -8,6 +8,9 @@ export const AddPokemonForm = () => {
     const form = event.target;
     const name_inp = form.elements.pok_name.value;
     const element_inp = form.elements.pok_element.value;
+    if (!name_inp || !element_inp) {
+      return;
+    }
     dispatch(addPokemon(name_inp, element_inp));
     form.reset();
   };
